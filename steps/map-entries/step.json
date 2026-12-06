@@ -1,0 +1,119 @@
+{
+  "build": {
+    "model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "limitSeconds": 900
+  },
+  "scouts": [],
+  "checks": [
+    {
+      "name": "map-entries",
+      "command": [
+        "node",
+        "--input-type=module",
+        "-e",
+        "import {clsx} from './src/index.js'; const r=clsx(new Map([['a',true],['b',false],['c',1]])); if (r!=='a c') {console.error(JSON.stringify(r)); process.exit(1)}"
+      ],
+      "limitSeconds": 60
+    },
+    {
+      "name": "map-nested",
+      "command": [
+        "node",
+        "--input-type=module",
+        "-e",
+        "import {clsx} from './src/index.js'; const r=clsx('x',[new Map([['y',true],['n',0]])],{z:1}); if (r!=='x y z') {console.error(JSON.stringify(r)); process.exit(1)}"
+      ],
+      "limitSeconds": 60
+    },
+    {
+      "name": "lite-unchanged",
+      "command": [
+        "node",
+        "--input-type=module",
+        "-e",
+        "import {clsx} from './src/lite.js'; import f from './src/index.js'; const a=clsx('a',new Map([['b',true]]),'c'), b=f({a:1,b:0},'c',['d',{e:1}]); if (a!=='a c'||b!=='a c d e') {console.error(JSON.stringify([a,b])); process.exit(1)}"
+      ],
+      "limitSeconds": 60
+    }
+  ],
+  "reviews": [
+    {
+      "model": "claude-opus-5-5",
+      "effort": "high",
+      "limitSeconds": 900,
+      "name": "architecture"
+    }
+  ],
+  "parallel": 1,
+  "tickets": [
+    {
+      "id": "TICKET-001",
+      "story_points": 5,
+      "depends_on": [],
+      "acceptance_ids": [
+        "AC-001",
+        "AC-003",
+        "AC-004",
+        "AC-005",
+        "AC-006",
+        "AC-007",
+        "AC-008",
+        "AC-010",
+        "AC-011"
+      ]
+    },
+    {
+      "id": "TICKET-002",
+      "story_points": 3,
+      "depends_on": [
+        "TICKET-001"
+      ],
+      "acceptance_ids": [
+        "AC-002",
+        "AC-009",
+        "AC-012"
+      ]
+    },
+    {
+      "id": "TICKET-003",
+      "story_points": 5,
+      "depends_on": [
+        "TICKET-002"
+      ],
+      "acceptance_ids": [
+        "AC-013",
+        "AC-014"
+      ]
+    },
+    {
+      "id": "TICKET-004",
+      "story_points": 1,
+      "depends_on": [
+        "TICKET-003"
+      ],
+      "acceptance_ids": [
+        "AC-015",
+        "AC-016"
+      ]
+    }
+  ],
+  "acceptance": [
+    "AC-001",
+    "AC-002",
+    "AC-003",
+    "AC-004",
+    "AC-005",
+    "AC-006",
+    "AC-007",
+    "AC-008",
+    "AC-009",
+    "AC-010",
+    "AC-011",
+    "AC-012",
+    "AC-013",
+    "AC-014",
+    "AC-015",
+    "AC-016"
+  ]
+}

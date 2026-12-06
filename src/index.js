@@ -14,6 +14,13 @@ function toVal(mix) {
 					}
 				}
 			}
+		} else if (mix instanceof Map) {
+			mix.forEach(function (val, key) {
+				if (val && (y = String(key))) {
+					str && (str += ' ');
+					str += y;
+				}
+			});
 		} else {
 			for (y in mix) {
 				if (mix[y]) {

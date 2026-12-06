@@ -1,0 +1,234 @@
+{
+  "step": "map-entries",
+  "startedAt": "2026-12-06T16:25:22.140Z",
+  "tree": {
+    "commit": "14d7709d0cbc8cfcb52e4f1b1134883120c1e149",
+    "tree": "a2f82ba697c6a93e0b88c5cce83f348bf388eb46",
+    "clean": true
+  },
+  "inputs": {
+    "brief.md": "90f67efef5046f71eca07756007ac37152d33452397cbd5a5fab85fb4c119382",
+    "step.json": "f070675b77133f4f6dd861079e02ea8fb4277c314cbb4085466c7d150a569c66"
+  },
+  "tickets": [
+    {
+      "id": "TICKET-001",
+      "story_points": 5,
+      "depends_on": [],
+      "acceptance_ids": [
+        "AC-001",
+        "AC-003",
+        "AC-004",
+        "AC-005",
+        "AC-006",
+        "AC-007",
+        "AC-008",
+        "AC-010",
+        "AC-011"
+      ]
+    },
+    {
+      "id": "TICKET-002",
+      "story_points": 3,
+      "depends_on": [
+        "TICKET-001"
+      ],
+      "acceptance_ids": [
+        "AC-002",
+        "AC-009",
+        "AC-012"
+      ]
+    },
+    {
+      "id": "TICKET-003",
+      "story_points": 5,
+      "depends_on": [
+        "TICKET-002"
+      ],
+      "acceptance_ids": [
+        "AC-013",
+        "AC-014"
+      ]
+    },
+    {
+      "id": "TICKET-004",
+      "story_points": 1,
+      "depends_on": [
+        "TICKET-003"
+      ],
+      "acceptance_ids": [
+        "AC-015",
+        "AC-016"
+      ]
+    }
+  ],
+  "admission_sha256": "b139cedd1292688fff92d0bf2d6ace5a8ab4ea8c08e43d91f8d167c5b121efb6",
+  "launcher": {
+    "code.json": "a80e98835aa1af5c3772a9c415af1c229e7ffdb51e56d60f4177121ff099783d",
+    "profiles/builder.json": "7225860d4daf01523809761c22ed3eaa7b2ecbfca113ccba0779bdc083211d40",
+    "profiles/checker.json": "4aaa601f80ae7a3d04037f551d0d41fbe4c3894c1dec94b36cd76764d1aafeb3",
+    "profiles/reviewer.json": "cb140086c654f009c53a8d5d460a07e031d92cb6bfdba33de34d30dc84654883",
+    "prompts/build.md": "abde701dc35dd1191b5b364713016377ea96b2aa5fdef9482704897c9d34c138",
+    "prompts/review.md": "dd5406cac87e1cd996466297f64e4aa58986e328fe35cf67d58b19abd76677b0",
+    "review.json": "28586990073aa24348eac5cb498f0b5ef20577308cd9408e262ff8edf57e2080"
+  },
+  "sessions": [
+    {
+      "role": "build",
+      "provider": "anthropic",
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "completed": true,
+      "exitCode": 0,
+      "stopped": false,
+      "durationSeconds": 17,
+      "costUsd": 0.0466569,
+      "costByModel": {
+        "claude-sonnet-5-5": 0.0466569
+      },
+      "tokensByModel": {
+        "claude-sonnet-5-5": {
+          "input": 8,
+          "cacheCreation": 9371,
+          "cacheRead": 19334,
+          "output": 2128
+        }
+      },
+      "cacheReadShare": 0.673353533242782
+    },
+    {
+      "role": "review",
+      "name": "architecture",
+      "model": "claude-opus-5-5",
+      "effort": "high",
+      "completed": true,
+      "exitCode": 0,
+      "stopped": false,
+      "durationSeconds": 42,
+      "costUsd": 0.1892748,
+      "costByModel": {
+        "claude-opus-5-5": 0.1892748
+      },
+      "tokensByModel": {
+        "claude-opus-5-5": {
+          "input": 10,
+          "cacheCreation": 15744,
+          "cacheRead": 38874,
+          "output": 5137
+        }
+      },
+      "cacheReadShare": 0.7116130921871567
+    }
+  ],
+  "checks": [
+    {
+      "name": "map-entries",
+      "passed": true,
+      "stopped": false,
+      "durationSeconds": 1
+    },
+    {
+      "name": "map-nested",
+      "passed": true,
+      "stopped": false,
+      "durationSeconds": 1
+    },
+    {
+      "name": "lite-unchanged",
+      "passed": true,
+      "stopped": false,
+      "durationSeconds": 1
+    }
+  ],
+  "reviews": [
+    {
+      "name": "architecture",
+      "verdict": "accept",
+      "findings": 0,
+      "criteria": [
+        {
+          "id": "AC-001",
+          "status": "met"
+        },
+        {
+          "id": "AC-002",
+          "status": "met"
+        },
+        {
+          "id": "AC-003",
+          "status": "met"
+        },
+        {
+          "id": "AC-004",
+          "status": "met"
+        },
+        {
+          "id": "AC-005",
+          "status": "met"
+        },
+        {
+          "id": "AC-006",
+          "status": "met"
+        },
+        {
+          "id": "AC-007",
+          "status": "met"
+        },
+        {
+          "id": "AC-008",
+          "status": "met"
+        },
+        {
+          "id": "AC-009",
+          "status": "met"
+        },
+        {
+          "id": "AC-010",
+          "status": "met"
+        },
+        {
+          "id": "AC-011",
+          "status": "met"
+        },
+        {
+          "id": "AC-012",
+          "status": "met"
+        },
+        {
+          "id": "AC-013",
+          "status": "met"
+        },
+        {
+          "id": "AC-014",
+          "status": "met"
+        },
+        {
+          "id": "AC-015",
+          "status": "met"
+        },
+        {
+          "id": "AC-016",
+          "status": "met"
+        }
+      ]
+    }
+  ],
+  "outcome": "passed",
+  "kept": {
+    "run": "r6AFt26",
+    "files": {
+      "check.lite-unchanged.json": "52322cf301f43bc5f3d3a88370e23aea888a7970c010bf7d34f05358af60bb3d",
+      "check.map-entries.json": "d6cab650f0fb466026cb3b5b5b318b29b036719802ed722af763264f6c8f1039",
+      "check.map-nested.json": "b3fb989524ef5355fb682972d09b4ad9336dc1899417b65122b420dffda5c0ec",
+      "review.architecture.verdict.json": "6723e99ad9a8652ebff60417166abbb55639210fe79a1bcfaaaa7b44ede74c94"
+    }
+  },
+  "errors": {
+    "sha256": "be856089ec7e9105c5a6d3d648a8e5b71b13272615852414e71c94511f334e3a",
+    "shown": {
+      "scout": [],
+      "build": [],
+      "review": []
+    }
+  }
+}
